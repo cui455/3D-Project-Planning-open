@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="__CSP__">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>3D Project Planning</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+  <div id="canvas-host" aria-label="Interactive 3D project planning"></div>
+  <div id="label-overlay"></div>
+
+  <header id="hud-top" class="hud-top hud-bar">
+    <div class="hud-more-wrap">
+      <button id="btn-hud-more" type="button" class="hud-btn hud-more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="hud-more-menu" aria-label="Menü" title="Menü">⋯</button>
+      <span id="hud-filter-dot" class="hud-filter-dot" title="Filter aktiv – Suche &amp; Filter öffnen" hidden></span>
+      <div id="hud-more-menu" class="hud-more-menu" role="menu" aria-label="Hauptmenü" hidden>
+        <div class="hmm-group-title">Bearbeiten &amp; Ansichten</div>
+        <button id="btn-undo" data-help="Macht die letzte Änderung rückgängig (⌘Z / Strg+Z)." type="button" class="hmm-item" role="menuitem" disabled><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Rückgängig</span><span class="hmm-kbd" aria-hidden="true">⌘Z</span></button>
+        <button id="btn-redo" data-help="Stellt eine rückgängig gemachte Änderung wieder her (⇧⌘Z / Strg+Y)." type="button" class="hmm-item" role="menuitem" disabled><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Wiederholen</span><span class="hmm-kbd" aria-hidden="true">⇧⌘Z</span></button>
+        <button id="btn-manage" data-help="Neue Projekte, Phasen, Arbeitspakete und Handelsrouten anlegen oder löschen (Taste N)." type="button" class="hmm-item" role="menuitem" aria-expanded="false" aria-controls="manage-panel"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Verwalten (+ Neu)</span></button>
+        <button id="btn-filter" data-help="Arbeitspakete nach Text, Projekt, Status, Priorität oder Frist suchen und filtern (Taste F)." type="button" class="hmm-item" role="menuitem" aria-expanded="false" aria-controls="filter-bar"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Suche &amp; Filter</span> <span id="filter-badge" class="filter-badge" hidden></span></button>
+        <button id="btn-cockpit" data-help="Überfällige Termine, die nächsten 7 Tage, Meilensteine und Blockaden auf einen Blick (Taste T)." type="button" class="hmm-item" role="menuitem" aria-expanded="false" aria-controls="cockpit-panel"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Heute &amp; 7 Tage</span> <span id="cockpit-badge" class="cockpit-badge" hidden></span></button>
+        <div class="hmm-sep" role="separator"></div>
+        <div class="hmm-group-title">3D-Darstellung</div>
+        <button id="btn-world" data-help="Kamera zurück zur Übersicht aller Inseln (Taste W)." type="button" class="hmm-item" role="menuitem"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Welt-Übersicht</span></button>
+        <button id="btn-routes" data-help="Zeigt oder verbirgt die Verbindungen (Schnittstellen) zwischen Projekten." type="button" class="hmm-item" role="menuitemcheckbox" aria-checked="false" aria-pressed="false"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Handelsrouten</span></button>
+        <button id="btn-pulse" data-help="Stoppt alle Animationen – Wasser, Baken, Fahnen und Boote stehen still." type="button" class="hmm-item" role="menuitemcheckbox" aria-checked="false" aria-pressed="false"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Bewegung aus</span></button>
+        <button id="btn-entfallen" data-help="Blendet entfallene Phasen und Arbeitspakete in der 3D-Welt aus." type="button" class="hmm-item" role="menuitemcheckbox" aria-checked="false" aria-pressed="false"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Entfallene ausblenden</span></button>
+        <button id="btn-legend" data-help="Erklärt Farben, Gebäude und Symbole der Inselwelt." type="button" class="hmm-item" role="menuitemcheckbox" aria-checked="false" aria-expanded="false" aria-controls="legend-panel"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Legende</span></button>
+        <div class="hmm-sep" role="separator"></div>
+        <div class="hmm-group-title">Export &amp; Daten</div>
+        <button id="btn-export-ics" data-help="Termine als Kalenderdatei (.ics) exportieren – für Apple Kalender, Outlook &amp; Co." type="button" class="hmm-item" role="menuitem"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Kalender (.ics)</span></button>
+        <button id="btn-save-file" data-help="Speichert den kompletten Stand als JSON-Datei – dein echtes Backup (⌘S)." type="button" class="hmm-item" role="menuitem"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">JSON exportieren</span></button>
+        <button id="btn-load-file" data-help="Lädt einen gespeicherten JSON-Stand. Vorher kommt eine Rückfrage." type="button" class="hmm-item" role="menuitem"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">JSON importieren</span></button>
+        <input id="file-load-input" type="file" accept=".json,application/json" hidden>
+        <button id="btn-backups" data-help="Automatische Sicherungen im Browser ansehen und wiederherstellen." type="button" class="hmm-item" role="menuitem" aria-haspopup="dialog"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Sicherungen</span></button>
+        <div class="hmm-sep" role="separator"></div>
+        <button id="btn-guide" data-help="Öffnet die Anleitung mit allen Funktionen und Tastaturkürzeln (Taste ?)." type="button" class="hmm-item" role="menuitem" aria-haspopup="dialog"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Anleitung &amp; Hilfe</span></button>
+        <button id="btn-menu-help" data-help="Schaltet diese Erklärungen beim Überfahren der Menüpunkte ein oder aus." type="button" class="hmm-item is-on" role="menuitemcheckbox" aria-checked="true"><span class="hmm-check" aria-hidden="true"></span><span class="hmm-label">Menü-Hilfe beim Überfahren</span></button>
+        <div class="hmm-sep" role="separator"></div>
+        <div class="hmm-group-title hmm-lang-title" id="hmm-lang-title">Language / Sprache</div>
+        <div class="hmm-lang" role="group" aria-labelledby="hmm-lang-title">
+          <button id="btn-lang-en" data-lang="en" type="button" class="hmm-lang-btn" lang="en" aria-pressed="true">EN · English</button>
+          <button id="btn-lang-de" data-lang="de" type="button" class="hmm-lang-btn" lang="de" aria-pressed="false">DE · Deutsch</button>
+        </div>
+        <div class="hmm-status"><span id="save-status" class="save-status" role="status">Bereit</span></div>
+      </div>
+    </div>
+    <nav id="breadcrumb" class="breadcrumb" aria-label="Navigation"></nav>
+    <div class="view-switch" role="tablist" aria-label="Ansicht wählen">
+      <button id="btn-view-world" type="button" class="view-tab active" role="tab" aria-selected="true" data-view="inselwelt">Inselwelt</button>
+      <button id="btn-view-deadlines" type="button" class="view-tab" role="tab" aria-selected="false" data-view="terminliste">Terminliste</button>
+      <button id="btn-view-kanban" type="button" class="view-tab" role="tab" aria-selected="false" data-view="kanban">Kanban</button>
+      <button id="btn-view-timeline" type="button" class="view-tab" role="tab" aria-selected="false" data-view="zeitleiste">Zeitleiste</button>
+    </div>
+  </header>
+
+  <section id="filter-bar" class="filter-bar" aria-label="Suche und Filter" hidden></section>
+  <aside id="cockpit-panel" class="cockpit-panel" aria-label="Heute und 7 Tage Cockpit" hidden></aside>
+  <section id="view-overlay" class="view-overlay" aria-label="Terminliste, Kanban und Zeitleiste" hidden></section>
+  <aside id="manage-panel" class="manage-panel" aria-label="Projekte, Phasen und Arbeitspakete verwalten" hidden></aside>
+  <aside id="legend-panel" class="legend-panel" hidden></aside>
+  <div id="ics-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="ics-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ics-modal-title"></div>
+  </div>
+ <div id="app-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="app-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="app-modal-title"></div>
+  </div>
+  <div id="guide-backdrop" class="modal-backdrop guide-backdrop" hidden>
+    <div id="guide-modal" class="modal-dialog guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" tabindex="-1"></div>
+  </div>
+  <div id="app-toast" class="app-toast" role="status" hidden></div>
+  <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+  <div id="menu-help-tip" class="menu-help-tip" role="tooltip" hidden></div>
+  <section id="detail-bar" class="detail-bar" aria-live="polite" hidden></section>
+
+  <script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+{
+  "app": "3d-project-planning",
+  "schemaVersion": 1,
+  "savedAt": "2026-12-23T08:00:00.000Z",
+  "projects": [
+    {
+      "id": "proj-solar-watch",
+      "name": "Solar Watch Launch",
+      "shortName": "Solar Watch Launch",
+      "color": "#4f8cff",
+      "description": "Hardware design, firmware certification, and global launch of the next-generation solar smartwatch.",
+      "pos": {
+        "x": -38.5,
+        "z": -15.5
+      },
+      "phases": [
+        {
+          "id": "proj-solar-watch-ph1",
+          "name": "Phase 1 – Concept & Design",
+          "kind": "main",
+          "description": "Industrial design, ergonomics, and solar dial optics.",
+          "aps": [
+            {
+              "id": "sw-wp-1",
+              "name": "Finalize titanium case geometry",
+              "status": "erledigt",
+              "due": "2026-11-28",
+              "description": "CAD sign-off for 42 mm bezel and crown assembly.",
+              "note": "Approved by industrial design review board.",
+              "statusLog": [
+                {
+                  "at": "2026-11-26T14:20:00.000Z",
+                  "from": "in_arbeit",
+                  "to": "erledigt",
+                  "note": "Approved by industrial design review board."
+                }
+              ]
+            },
+            {
+              "id": "sw-wp-2",
+              "name": "Select sapphire solar glass vendor",
+              "status": "erledigt",
+              "due": "2026-12-04",
+              "description": "Compare light transmission and scratch resistance across 3 suppliers.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-3",
+              "name": "Complete wrist comfort study",
+              "status": "erledigt",
+              "due": "2026-12-10",
+              "description": "48-hour wear test with 20 beta participants.",
+              "note": "",
+              "statusLog": [],
+              "isMilestone": true
+            }
+          ],
+          "due": "2026-12-10"
+        },
+        {
+          "id": "proj-solar-watch-ph2",
+          "name": "Phase 2 – Hardware Prototyping",
+          "kind": "main",
+          "description": "PCB assembly, battery efficiency, and environmental sealing.",
+          "aps": [
+            {
+              "id": "sw-wp-4",
+              "name": "Assemble prototype mainboards",
+              "status": "erledigt",
+              "due": "2026-12-14",
+              "description": "Produce 50 engineering validation units with updated power IC.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-5",
+              "name": "Verify 10 ATM water resistance",
+              "status": "erledigt",
+              "due": "2026-12-18",
+              "description": "Pressure chamber test across 15 sealed housings.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-6",
+              "name": "Calibrate solar charge controller",
+              "status": "in_arbeit",
+              "due": "2026-12-27",
+              "description": "Tune MPPT firmware for indoor and overcast charging efficiency.",
+              "note": "Outdoor tests pass; indoor low-light curve needs final adjustment.",
+              "statusLog": [
+                {
+                  "at": "2026-12-22T10:15:00.000Z",
+                  "from": "offen",
+                  "to": "in_arbeit",
+                  "note": "Outdoor tests pass; indoor low-light curve needs final adjustment."
+                }
+              ],
+              "priority": "hoch",
+              "startDate": "2026-12-15",
+              "checklist": [
+                {
+                  "id": "sw6-c1",
+                  "text": "Measure charge current at 1,000 lux",
+                  "done": true
+                },
+                {
+                  "id": "sw6-c2",
+                  "text": "Verify low-light charging curve",
+                  "done": true
+                },
+                {
+                  "id": "sw6-c3",
+                  "text": "Document controller firmware settings",
+                  "done": false
+                }
+              ],
+              "effortHours": 24,
+              "budgetEur": 1800
+            },
+            {
+              "id": "sw-wp-7",
+              "name": "Run thermal shock stress test",
+              "status": "offen",
+              "due": "2027-01-06",
+              "description": "Cycle 10 prototypes between -20 C and +60 C.",
+              "note": "",
+              "statusLog": [],
+              "dependsOn": [
+                "sw-wp-6"
+              ],
+              "effortHours": 40,
+              "budgetEur": 3200
+            }
+          ],
+          "due": "2027-01-06"
+        },
+        {
+          "id": "proj-solar-watch-ph3",
+          "name": "Phase 3 – Certification & Production",
+          "kind": "main",
+          "description": "Regulatory testing, pilot run, and retail packaging.",
+          "aps": [
+            {
+              "id": "sw-wp-8",
+              "name": "Submit FCC & CE RF test dossier",
+              "status": "in_arbeit",
+              "due": "2026-12-21",
+              "description": "Deliver Bluetooth LE and NFC emission reports to test lab.",
+              "note": "Waiting on updated antenna gain sheet from RF lab.",
+              "statusLog": [
+                {
+                  "at": "2026-12-20T16:40:00.000Z",
+                  "from": "offen",
+                  "to": "in_arbeit",
+                  "note": "Waiting on updated antenna gain sheet from RF lab."
+                }
+              ],
+              "priority": "hoch",
+              "effortHours": 60,
+              "budgetEur": 9500,
+              "links": [
+                {
+                  "label": "Certification test plan (example)",
+                  "url": "https://example.com/solar-watch/certification"
+                }
+              ]
+            },
+            {
+              "id": "sw-wp-9",
+              "name": "Approve pilot manufacturing yield",
+              "status": "offen",
+              "due": "2027-01-18",
+              "description": "Target >= 97% first-pass yield on 500-unit pilot batch.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-10",
+              "name": "Lock retail launch inventory",
+              "status": "offen",
+              "due": "2027-02-02",
+              "description": "Confirm regional allocation across North America, Europe, and APAC.",
+              "note": "",
+              "statusLog": [],
+              "isMilestone": true
+            }
+          ],
+          "due": "2027-02-02"
+        },
+        {
+          "id": "proj-solar-watch-ph4",
+          "name": "Ongoing: Supplier Audits",
+          "kind": "side",
+          "description": "Continuous quality and sustainability checks for key component vendors.",
+          "aps": [
+            {
+              "id": "sw-wp-11",
+              "name": "Audit recycled titanium smelter",
+              "status": "erledigt",
+              "due": "2026-12-12",
+              "description": "Verify chain-of-custody certificates for Grade 5 titanium.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-12",
+              "name": "Review battery cell safety report",
+              "status": "in_arbeit",
+              "due": "2026-12-28",
+              "description": "Validate UN38.3 transport test documentation.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2026-12-28"
+        },
+        {
+          "id": "proj-solar-watch-ph5",
+          "name": "Legacy Plastic Packaging (entfallen)",
+          "kind": "entfallen",
+          "description": "Replaced by 100% molded fiber sustainable packaging.",
+          "aps": [
+            {
+              "id": "sw-wp-13",
+              "name": "Order thermoformed blister trays",
+              "status": "entfallen",
+              "due": null,
+              "description": "Cancelled in favor of plastic-free fiber inserts.",
+              "note": "Superseded by sustainability mandate.",
+              "statusLog": []
+            },
+            {
+              "id": "sw-wp-14",
+              "name": "Print glossy PVC sleeve",
+              "status": "entfallen",
+              "due": null,
+              "description": "Replaced by soy-ink kraft sleeve.",
+              "note": "",
+              "statusLog": []
+            }
+          ]
+        }
+      ],
+      "category": "Product",
+      "startDate": "2026-11-02",
+      "due": "2027-02-12",
+      "links": [
+        {
+          "label": "Launch checklist (example)",
+          "url": "https://example.com/solar-watch/launch-checklist"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-11-26",
+          "text": "Titanium case geometry approved by the design review."
+        }
+      ]
+    },
+    {
+      "id": "proj-mobile-app",
+      "name": "Mobile App v2.0",
+      "shortName": "Mobile App v2.0",
+      "color": "#ff8a4f",
+      "description": "Major rewrite of the companion mobile app with offline sync, widgets, and faster Bluetooth pairing.",
+      "pos": {
+        "x": 26.5,
+        "z": -29.5
+      },
+      "phases": [
+        {
+          "id": "proj-mobile-app-ph1",
+          "name": "Phase 1 – Architecture",
+          "kind": "main",
+          "description": "Local database schema, sync protocol, and navigation layout.",
+          "aps": [
+            {
+              "id": "ma-wp-1",
+              "name": "Design local SQLite sync schema",
+              "status": "erledigt",
+              "due": "2026-11-30",
+              "description": "Define conflict resolution rules for offline activity logs.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "ma-wp-2",
+              "name": "Benchmark Bluetooth LE throughput",
+              "status": "erledigt",
+              "due": "2026-12-06",
+              "description": "Measure firmware OTA transfer speed on iOS and Android.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "ma-wp-3",
+              "name": "Set up automated CI build pipeline",
+              "status": "erledigt",
+              "due": "2026-12-11",
+              "description": "Nightly builds and unit test coverage reports.",
+              "note": "",
+              "statusLog": [],
+              "isMilestone": true
+            }
+          ],
+          "due": "2026-12-11"
+        },
+        {
+          "id": "proj-mobile-app-ph2",
+          "name": "Phase 2 – Core Features",
+          "kind": "main",
+          "description": "Dashboard widgets, activity charts, and background sync.",
+          "aps": [
+            {
+              "id": "ma-wp-4",
+              "name": "Build solar energy dashboard",
+              "status": "erledigt",
+              "due": "2026-12-16",
+              "description": "Hourly lux chart and battery autonomy forecast.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "ma-wp-5",
+              "name": "Implement offline queue & retry",
+              "status": "erledigt",
+              "due": "2026-12-19",
+              "description": "Queue workout uploads cleanly when network is unavailable.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "ma-wp-6",
+              "name": "Integrate shared design tokens",
+              "status": "in_arbeit",
+              "due": "2026-12-26",
+              "description": "Align typography, spacing, and dark-mode contrast with web portal.",
+              "note": "Typography done; verifying dark-mode contrast ratios.",
+              "statusLog": [],
+              "priority": "mittel",
+              "startDate": "2026-12-14",
+              "checklist": [
+                {
+                  "id": "ma6-c1",
+                  "text": "Offline sync",
+                  "done": true
+                },
+                {
+                  "id": "ma6-c2",
+                  "text": "Push notifications",
+                  "done": false
+                },
+                {
+                  "id": "ma6-c3",
+                  "text": "Widget support",
+                  "done": false
+                }
+              ],
+              "effortHours": 80
+            },
+            {
+              "id": "ma-wp-7",
+              "name": "Add home-screen battery widget",
+              "status": "offen",
+              "due": "2027-01-08",
+              "description": "Compact widget showing charge level and daily solar gain.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2027-01-08"
+        },
+        {
+          "id": "proj-mobile-app-ph3",
+          "name": "Phase 3 – Beta & QA",
+          "kind": "main",
+          "description": "External beta rollout, crash triage, and accessibility audit.",
+          "aps": [
+            {
+              "id": "ma-wp-8",
+              "name": "Fix background BLE reconnect bug",
+              "status": "in_arbeit",
+              "due": "2026-12-20",
+              "description": "Resolve intermittent disconnect after OS power-save mode.",
+              "note": "Reproduced on test device; patch in code review.",
+              "statusLog": [
+                {
+                  "at": "2026-12-21T09:10:00.000Z",
+                  "from": "offen",
+                  "to": "in_arbeit",
+                  "note": "Reproduced on test device; patch in code review."
+                }
+              ],
+              "priority": "mittel",
+              "blocked": true,
+              "blockedReason": "Waiting for beta tester feedback from two pilot teams.",
+              "effortHours": 36,
+              "budgetEur": 1200
+            },
+            {
+              "id": "ma-wp-9",
+              "name": "Run VoiceOver & TalkBack audit",
+              "status": "offen",
+              "due": "2027-01-12",
+              "description": "Verify full screen-reader accessibility across core flows.",
+              "note": "",
+              "statusLog": [],
+              "dependsOn": [
+                "ma-wp-8"
+              ]
+            },
+            {
+              "id": "ma-wp-10",
+              "name": "Collect 100 beta tester surveys",
+              "status": "offen",
+              "due": "2027-01-20",
+              "description": "Evaluate onboarding clarity and sync reliability.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2027-01-20"
+        },
+        {
+          "id": "proj-mobile-app-ph4",
+          "name": "Phase 4 – Store Release",
+          "kind": "main",
+          "description": "Store assets, release notes, and staged rollout.",
+          "aps": [
+            {
+              "id": "ma-wp-11",
+              "name": "Prepare localized store screenshots",
+              "status": "offen",
+              "due": "2027-01-28",
+              "description": "Generate promotional screens in 5 languages.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "ma-wp-12",
+              "name": "Execute 10% -> 100% phased rollout",
+              "status": "offen",
+              "due": "2027-02-05",
+              "description": "Monitor crash-free sessions over 72 hours.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2027-02-05"
+        }
+      ],
+      "category": "Software",
+      "startDate": "2026-11-10",
+      "due": "2027-02-05"
+    },
+    {
+      "id": "proj-customer-portal",
+      "name": "Customer Portal Redesign",
+      "shortName": "Customer Portal",
+      "color": "#a56bff",
+      "description": "Modern self-service web portal for orders, warranty claims, and device documentation.",
+      "pos": {
+        "x": -14.5,
+        "z": 36.5
+      },
+      "phases": [
+        {
+          "id": "proj-customer-portal-ph1",
+          "name": "Phase 1 – UX Research",
+          "kind": "main",
+          "description": "Support ticket analysis, user interviews, and clickable prototypes.",
+          "aps": [
+            {
+              "id": "cp-wp-1",
+              "name": "Analyze top 20 support inquiries",
+              "status": "erledigt",
+              "due": "2026-12-02",
+              "description": "Identify highest-impact self-service workflows.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "cp-wp-2",
+              "name": "Test warranty flow wireframes",
+              "status": "erledigt",
+              "due": "2026-12-09",
+              "description": "Moderated usability sessions with 8 customers.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "cp-wp-3",
+              "name": "Approve information architecture",
+              "status": "erledigt",
+              "due": "2026-12-15",
+              "description": "Sign-off on navigation tree and search facets.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2026-12-15"
+        },
+        {
+          "id": "proj-customer-portal-ph2",
+          "name": "Phase 2 – Design System",
+          "kind": "main",
+          "description": "Accessible UI component library shared across web and mobile.",
+          "aps": [
+            {
+              "id": "cp-wp-4",
+              "name": "Publish color & spacing tokens",
+              "status": "erledigt",
+              "due": "2026-12-18",
+              "description": "Export versioned JSON tokens for web and mobile teams.",
+              "note": "",
+              "statusLog": [],
+              "decisions": [
+                {
+                  "date": "2026-12-18",
+                  "text": "Use the shared token set for portal and mobile app."
+                }
+              ]
+            },
+            {
+              "id": "cp-wp-5",
+              "name": "Build interactive form components",
+              "status": "in_arbeit",
+              "due": "2026-12-27",
+              "description": "Date pickers, file uploaders, and inline validation states.",
+              "note": "",
+              "statusLog": [],
+              "priority": "mittel",
+              "effortHours": 30,
+              "budgetEur": 2400
+            },
+            {
+              "id": "cp-wp-6",
+              "name": "Document WCAG AA contrast matrix",
+              "status": "in_arbeit",
+              "due": "2027-01-05",
+              "description": "Verify every component in light and dark themes.",
+              "note": "",
+              "statusLog": [],
+              "blocked": true,
+              "blockedReason": "Brand colour approval still pending.",
+              "effortHours": 28,
+              "budgetEur": 2100
+            }
+          ],
+          "due": "2027-01-05"
+        },
+        {
+          "id": "proj-customer-portal-ph3",
+          "name": "Phase 3 – Frontend Rollout",
+          "kind": "main",
+          "description": "Production migration, redirects, and performance tuning.",
+          "aps": [
+            {
+              "id": "cp-wp-7",
+              "name": "Migrate order history views",
+              "status": "offen",
+              "due": "2027-01-14",
+              "description": "Connect new UI to order tracking API with pagination.",
+              "note": "",
+              "statusLog": [],
+              "dependsOn": [
+                "cp-wp-5",
+                "cp-wp-6"
+              ]
+            },
+            {
+              "id": "cp-wp-8",
+              "name": "Configure legacy URL redirects",
+              "status": "offen",
+              "due": "2027-01-22",
+              "description": "Preserve bookmarks and help-center deep links.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "cp-wp-9",
+              "name": "Run load test before cutover",
+              "status": "offen",
+              "due": "2027-01-30",
+              "description": "Simulate 5x peak traffic with sub-200ms p95 latency.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2027-01-30"
+        }
+      ],
+      "category": "Software",
+      "startDate": "2026-11-16",
+      "due": "2027-01-30"
+    },
+    {
+      "id": "proj-office-relocation",
+      "name": "Office Relocation",
+      "shortName": "Office Relocation",
+      "color": "#67e8f9",
+      "description": "Transitioning the 45-person headquarters to a brighter, energy-efficient workspace.",
+      "pos": {
+        "x": 42.5,
+        "z": 18.5
+      },
+      "phases": [
+        {
+          "id": "proj-office-relocation-ph1",
+          "name": "Phase 1 – Lease & Floorplan",
+          "kind": "main",
+          "description": "Site selection, lease signing, and seating layout.",
+          "aps": [
+            {
+              "id": "or-wp-1",
+              "name": "Sign 5-year commercial lease",
+              "status": "erledigt",
+              "due": "2026-11-25",
+              "description": "Executed with landlord including tenant improvement allowance.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "or-wp-2",
+              "name": "Finalize acoustic zone floorplan",
+              "status": "erledigt",
+              "due": "2026-12-08",
+              "description": "Quiet focus booths, hardware lab, and collaborative kitchen.",
+              "note": "",
+              "statusLog": []
+            },
+            {
+              "id": "or-wp-3",
+              "name": "Order ergonomic standing desks",
+              "status": "erledigt",
+              "due": "2026-12-16",
+              "description": "Delivery scheduled for second week of January.",
+              "note": "",
+              "statusLog": []
+            }
+          ],
+          "due": "2026-12-16"
+        },
+        {
+          "id": "proj-office-relocation-ph2",
+          "name": "Phase 2 – IT & Fit-Out",
+          "kind": "main",
+          "description": "Fiber internet, Wi-Fi 7 access points, and badge access.",
+          "aps": [
+            {
+              "id": "or-wp-4",
+              "name": "Install structured Cat6A cabling",
+              "status": "erledigt",
+              "due": "2026-12-19",
+              "description": "All 60 floor drops terminated and certified.",
+              "note": "",
+              "statusLog": [],
+              "decisions": [
+                {
+                  "date": "2026-12-19",
+                  "text": "Keep the existing desk layout for the new floor."
+                }
+              ]
+            },
+            {
+              "id": "or-wp-5",
+              "name": "Confirm redundant fiber activation",
+              "status": "in_arbeit",
+              "due": "2026-12-22",
+              "description": "Secondary ISP circuit activation for zero-downtime failover.",
+              "note": "Primary fiber live; secondary circuit awaiting carrier technician.",
+              "statusLog": [],
+              "priority": "hoch",
+              "startDate": "2026-12-17",
+              "checklist": [
+                {
+                  "id": "or5-c1",
+                  "text": "Network cabling",
+                  "done": true
+                },
+                {
+                  "id": "or5-c2",
+                  "text": "Server rack delivery",
+                  "done": false
+                }
+              ],
+              "effortHours": 16,
+              "budgetEur": 6500
+            },
+            {
+              "id": "or-wp-6",
+              "name": "Configure conference room AV",
+              "status": "offen",
+              "due": "2027-01-10",
+              "description": "Dual displays, ceiling microphones, and calendar panels.",
+              "note": "",
+              "statusLog": [],
+              "effortHours": 20,
+              "budgetEur": 4800
+            }
+          ],
+          "due": "2027-01-10"
+        },
+        {
+          "id": "proj-office-relocation-ph3",
+          "name": "Phase 3 – Move Weekend",
+          "kind": "main",
+          "description": "Physical relocation, workstation setup, and old office handover.",
+          "aps": [
+            {
+              "id": "or-wp-7",
+              "name": "Pack lab equipment & monitors",
+              "status": "offen",
+              "due": "2027-01-23",
+              "description": "Anti-static crates labeled by desk number.",
+              "note": "",
+              "statusLog": [],
+              "dependsOn": [
+                "or-wp-6"
+              ],
+              "effortHours": 32,
+              "budgetEur": 3000
+            },
+            {
+              "id": "or-wp-8",
+              "name": "Move-in completed",
+              "status": "offen",
+              "due": "2027-01-31",
+              "description": "Final walkthrough and deposit release checklist.",
+              "note": "",
+              "statusLog": [],
+              "isMilestone": true
+            }
+          ],
+          "due": "2027-01-31"
+        }
+      ],
+      "category": "Operations",
+      "startDate": "2026-11-01",
+      "due": "2027-01-31"
+    }
+  ],
+  "tradeRoutes": [
+    {
+      "id": "route-design-system",
+      "fromProjectId": "proj-customer-portal",
+      "fromPhaseId": "proj-customer-portal-ph2",
+      "toProjectId": "proj-mobile-app",
+      "toPhaseId": "proj-mobile-app-ph2",
+      "label": "Shared Design System & UI Tokens",
+      "kind": "Design / Engineering",
+      "isExample": true
+    },
+    {
+      "id": "route-launch-sync",
+      "fromProjectId": "proj-solar-watch",
+      "fromPhaseId": "proj-solar-watch-ph3",
+      "toProjectId": "proj-mobile-app",
+      "toPhaseId": "proj-mobile-app-ph4",
+      "label": "Companion App & Firmware Launch Sync",
+      "kind": "Release Coordination",
+      "isExample": true
+    }
+  ]
+}

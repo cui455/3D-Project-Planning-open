@@ -1,0 +1,26 @@
+{
+  "name": "3d-project-planning",
+  "version": "1.0.0",
+  "description": "Offline-first 3D island-world project planning app built with three.js.",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-model.mjs && node test-webkit.mjs && node test-features.mjs && node test-fixes.mjs && node test-camera.mjs && node test-welcome.mjs"
+  },
+  "keywords": [
+    "project-planning",
+    "3d",
+    "threejs",
+    "offline-first",
+    "visualization"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}
